@@ -1,0 +1,15 @@
+image: gradle:8-jdk17
+
+stages:
+  - build_app
+
+build_job:
+  stage: build_app
+  before_script:
+    - chmod +x ./gradlew
+  script:
+    - ./gradlew clean build -x test
+  artifacts:
+    paths:
+      - build/libs/*.jar
+    expire_in: 1 week
